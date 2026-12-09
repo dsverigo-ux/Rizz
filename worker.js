@@ -15,7 +15,7 @@ export default {
   if(!env.BOT_TOKEN) return new Response("Not configured",{status:503});
   const update=await request.json(); const msg=update.message;
   if(msg?.chat?.type==="private" && /^\/start(?:@\w+)?(?:\s|$)/.test(msg.text||"")){
-   const r=await fetch("https://api.telegram.org/bot"+env.BOT_TOKEN+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:msg.chat.id,text:"18 декабря. 19:00.\n\nЕсть планы?",reply_markup:{inline_keyboard:[[{text:"Открыть приглашение ↗",web_app:{url:APP}}]]}})});
+   const r=await fetch("https://api.telegram.org/bot"+env.BOT_TOKEN+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:msg.chat.id,text:"Чак Норрис уже подтвердил участие.\n\nТеперь твоя очередь.",reply_markup:{inline_keyboard:[[{text:"Открыть приглашение ↗",web_app:{url:APP}}]]}})});
    if(!r.ok) return new Response("Telegram error",{status:502});
   }
   return new Response("OK");
