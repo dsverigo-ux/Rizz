@@ -1,3 +1,11 @@
 name = "rizz-bot"
 main = "worker.js"
 compatibility_date = "2026-12-02"
+
+[[durable_objects.bindings]]
+name = "RSVP"
+class_name = "RsvpStore"
+
+[[migrations]]
+tag = "rsvp-v1"
+new_sqlite_classes = ["RsvpStore"]
